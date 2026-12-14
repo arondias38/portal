@@ -153,6 +153,12 @@
       font-family: 'Pretendard', sans-serif;
       margin-bottom: 10px; transition: border-color 0.2s, box-shadow 0.2s;
     }
+    .auth-input::placeholder {
+      letter-spacing: normal;
+      font-weight: 500;
+      color: rgba(51, 51, 51, 0.3);
+      opacity: 1;
+    }
     .auth-input:focus {
       border-color: #1366ce; box-shadow: 0 0 0 3px rgba(19, 102, 206, 0.18);
     }
@@ -374,8 +380,8 @@
     <div class="auth-box">
       <img id="authLogoImg" class="auth-logo" src="https://i.imgur.com/PQRrCSI.png" alt="SG청운학원">
       <h2 class="auth-title">통합 포털 로그인</h2>
-      <p class="auth-desc">전 캠퍼스 공통 접속 암호를 입력해 주세요.<br>인증 후 체크리스트와 성적표를 별도 로그인 없이 바로 이용할 수 있습니다.</p>
-      <input type="password" id="commonAuthInput" class="auth-input" placeholder="접속 암호 입력" autocomplete="off">
+      <p class="auth-desc">사용자 암호를 입력해 주세요.</p>
+      <input type="password" id="commonAuthInput" class="auth-input" placeholder="사용자 암호 입력" autocomplete="off">
       <div id="commonAuthError" class="auth-error-msg"></div>
       <button type="button" class="auth-submit-btn" onclick="submitCommonAuth()">접속하기</button>
     </div>
