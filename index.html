@@ -170,7 +170,8 @@
       border-color: #1366ce; box-shadow: 0 0 0 3px rgba(19, 102, 206, 0.18);
     }
     .auth-error-msg {
-      min-height: 18px; font-size: 12.5px; color: #dc3545; font-weight: 600; margin-bottom: 14px;
+      min-height: 18px; font-size: 12.5px; color: #dc3545; font-weight: 600;
+      margin-bottom: 14px; line-height: 1.45; white-space: pre-line; word-break: keep-all;
     }
     .auth-submit-btn {
       width: 100%; padding: 12px; border: none; border-radius: 50px;
@@ -465,10 +466,14 @@
       return "";
     }
 
+    function formatAuthErrorMsg(msg) {
+      return String(msg || "").replace(/([가-힣][.?!])[ \t]+(?=[가-힣(\[])/g, "$1\n");
+    }
+
     function showAuthModal(errorMsg = "") {
       document.getElementById("portalContainer").classList.remove("unlocked");
       document.getElementById("lockSessionBtn").style.display = "none";
-      document.getElementById("commonAuthError").textContent = errorMsg || "";
+      document.getElementById("commonAuthError").textContent = formatAuthErrorMsg(errorMsg);
       const inputEl = document.getElementById("commonAuthInput");
       inputEl.value = "";
       document.getElementById("commonAuthModal").style.display = "flex";
@@ -497,9 +502,9 @@
         const text = await response.text();
         const res = JSON.parse(text);
         if (res && res.success) return { ok: true };
-        return { ok: false, message: (res && res.error) ? res.error : "세션이 만료되었습니다. 다시 로그인해 주세요." };
+        return { ok: false, message: (res && res.error) ? res.error : "세션이 만료되었습니다.\n다시 로그인해 주세요." };
       } catch (e) {
-        return { ok: false, message: "인증 서버 연결에 실패했습니다. 다시 로그인해 주세요." };
+        return { ok: false, message: "인증 서버 연결에 실패했습니다.\n다시 로그인해 주세요." };
       }
     }
 
@@ -531,13 +536,13 @@
           setAuthToken(res.data.token);
           unlockPortal();
         } else {
-          errEl.textContent = res.error || "접속 암호가 일치하지 않습니다.";
+          errEl.textContent = formatAuthErrorMsg(res.error || "접속 암호가 일치하지 않습니다.");
           inputEl.value = "";
           inputEl.focus();
         }
       } catch (err) {
         showLoading(false);
-        errEl.textContent = "통신 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+        errEl.textContent = formatAuthErrorMsg("통신 오류가 발생했습니다.\n잠시 후 다시 시도해 주세요.");
       }
     }
 
@@ -545,7 +550,7 @@
       e.preventDefault();
       const token = getAuthToken();
       if (!token) {
-        showAuthModal("인증 세션이 없습니다. 다시 로그인해 주세요.");
+        showAuthModal("인증 세션이 없습니다.\n다시 로그인해 주세요.");
         return;
       }
 
